@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "windchargeresetfix",
+  "version": "${version}",
+  "name": "WindCharge Reset Velocity Fix",
+  "description": "Sends WindCharge Reset's artificial velocity to the owning player, so the reset actually pushes the player upward instead of only consuming the wind charge.",
+  "authors": [
+    "badkidpmg"
+  ],
+  "contact": {
+    "homepage": "https://github.com/badkidpmg/windcharge-reset-companion",
+    "sources": "https://github.com/badkidpmg/windcharge-reset-companion",
+    "issues": "https://github.com/badkidpmg/windcharge-reset-companion/issues"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "mixins": [
+    "windchargeresetfix.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "windchargereset": "*"
+  }
+}
