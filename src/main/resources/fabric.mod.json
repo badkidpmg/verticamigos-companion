@@ -3,7 +3,7 @@
   "id": "verticamigoscompanion",
   "version": "${version}",
   "name": "Verticamigos Companion",
-  "description": "Small fixes and quality-of-life companions for Verticamigos pack mods: WindCharge Reset velocity sync and a visible, configurable Slide stamina HUD.",
+  "description": "Small fixes and quality-of-life companions for Verticamigos pack mods: WindCharge Reset velocity sync, Slide stamina HUD and Slide sound effects.",
   "authors": [
     "badkidpmg"
   ],
@@ -15,6 +15,9 @@
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
+    "main": [
+      "com.verticamigos.companion.VerticamigosCompanion"
+    ],
     "client": [
       "com.verticamigos.companion.client.VerticamigosCompanionClient"
     ],

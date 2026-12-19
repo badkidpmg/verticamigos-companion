@@ -4,11 +4,15 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "WindChargeResetFabricMixin",
-    "SlideControllerMixin"
+    "SlideControllerMixin",
+    "MinecraftPlayerAccessMixin"
   ],
   "client": [
     "SlideClientMixin",
-    "InGameHudMixin"
+    "InGameHudMixin",
+    "SlideVisualStateMixin",
+    "EntityStepSoundMixin",
+    "MinecraftClientMixin"
   ],
   "injectors": {
     "defaultRequire": 1

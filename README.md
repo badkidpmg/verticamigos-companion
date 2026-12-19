@@ -16,12 +16,21 @@ Keep using `config/windchargereset.json` to tune the reset. Default values work 
 
 ### Slide stamina HUD
 
-Slide 1.0.5 tracks a hidden fatigue value from 0 to 100. This companion shows it as stamina (`100 - fatigue`) using a compact 10-segment bar centered above the vanilla status bars:
+Slide 1.0.5 tracks a hidden fatigue value from 0 to 100. This companion shows it as stamina (`100 - fatigue`) using a compact continuous-feeling gauge centered above the vanilla status bars, with a small stamina-bolt icon and subtle 10-point notches:
 
-- Normal fill is mint green; stamina below 20 turns red.
-- A normal slide drains 2 segments; a boosted slide drains 4.
-- When fatigue is 0 and horizontal speed is at least 3.0, the next slide will be boosted. The bar turns gold and shows a pulsing marker only when that boost will actually trigger.
+- The real fill snaps to the current stamina; a pale drain trail holds briefly and catches up, making slide costs readable at a glance.
+- Fill is mint green above 50, amber from 20 to 50, and red below 20 with a low-stamina pulse.
+- A normal slide drains 2 chunks; a boosted slide drains 4.
+- When fatigue is 0 and horizontal speed is at least 3.0, the next slide will be boosted. The bar turns gold with a moving shimmer, a pulsing star, and a glowing icon only when that boost will actually trigger.
+- Reaching full stamina gives a short recovery flash.
 - The HUD reuses Slide's existing debug-state payload. Companion adds no new network protocol and only forces Slide's debug sync so the HUD gets exact values each tick.
+
+### Slide sounds
+
+- Sliding suppresses vanilla footstep sounds for sliding players.
+- A looping vanilla Breeze slide sound plays for every sliding player with companion installed, with pitch and volume scaling with slide speed.
+- Starting a boosted slide plays a custom springy bounce sound that nearby players with companion installed hear too.
+- A successful slidejump kicks up surface block dust and soft white cloud puffs for nearby players.
 
 ## Configuration
 
@@ -62,7 +71,7 @@ Releases use `2.MINOR.PATCH`: minor versions (`2.1.0`, `2.2.0`) add support for 
 ./gradlew build
 ```
 
-The remapped mod jar is written to `build/libs/verticamigos-companion-2.0.0.jar`. Unit tests cover the stamina conversion, boost thresholds, segment fill, and contextual fade timing.
+The remapped mod jar is written to `build/libs/verticamigos-companion-2.1.0.jar`. Unit tests cover the HUD logic, sound scaling, and feedback states.
 
 ## Compatibility
 

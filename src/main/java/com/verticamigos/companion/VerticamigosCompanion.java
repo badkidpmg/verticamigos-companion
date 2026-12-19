@@ -1,0 +1,19 @@
+package com.verticamigos.companion;
+
+import net.fabricmc.api.ModInitializer;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.util.Identifier;
+
+public final class VerticamigosCompanion implements ModInitializer {
+    public static final Identifier SLIDE_BOOST_ID = Identifier.of("verticamigoscompanion", "slide_boost");
+    public static final SoundEvent SLIDE_BOOST = Registry.register(
+            Registries.SOUND_EVENT,
+            SLIDE_BOOST_ID,
+            SoundEvent.of(SLIDE_BOOST_ID));
+
+    @Override
+    public void onInitialize() {
+    }
+}
