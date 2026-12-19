@@ -1,0 +1,11 @@
+{
+  "verticamigoscompanion.config.title": "Verticamigos Companion",
+  "verticamigoscompanion.config.category.slide": "Slide",
+  "verticamigoscompanion.config.slideHudMode": "Stamina HUD",
+  "verticamigoscompanion.config.slideHudMode.contextual": "Contextual",
+  "verticamigoscompanion.config.slideHudMode.contextual.tooltip": "Shows stamina while sliding, recovering, or for 2 seconds after a slide. Hides shortly after even when a boosted slide is ready.",
+  "verticamigoscompanion.config.slideHudMode.always_visible": "Always visible",
+  "verticamigoscompanion.config.slideHudMode.always_visible.tooltip": "Always shows the stamina bar. It is subtle at rest and brightens while sliding, recovering, or when a boosted slide is ready.",
+  "verticamigoscompanion.config.slideHudMode.hidden": "Hidden",
+  "verticamigoscompanion.config.slideHudMode.hidden.tooltip": "Turns the Slide stamina HUD off."
+}

@@ -9,10 +9,52 @@ base {
     archivesName.set(property("archives_base_name") as String)
 }
 
+repositories {
+    maven("https://maven.terraformersmc.com/releases/") {
+        name = "TerraformersMC"
+        content {
+            includeGroup("com.terraformersmc")
+        }
+    }
+    maven("https://maven.shedaniel.me/") {
+        name = "Shedaniel"
+        content {
+            includeGroup("me.shedaniel.cloth")
+        }
+    }
+    maven("https://api.modrinth.com/maven") {
+        name = "Modrinth"
+        content {
+            includeGroup("maven.modrinth")
+        }
+    }
+}
+
+repositories.withType<MavenArtifactRepository>().configureEach {
+    if (url.host == "repo.maven.apache.org") {
+        content {
+            excludeGroup("maven.modrinth")
+            excludeGroup("com.terraformersmc")
+            excludeGroup("me.shedaniel.cloth")
+        }
+    }
+}
+
 dependencies {
     minecraft("com.mojang:minecraft:${property("minecraft_version")}")
     mappings("net.fabricmc:yarn:${property("yarn_mappings")}:v2")
     modImplementation("net.fabricmc:fabric-loader:${property("loader_version")}")
+
+    modCompileOnly("maven.modrinth:rJXt0lpH:${property("slide_version")}")
+    modCompileOnly("com.terraformersmc:modmenu:${property("modmenu_version")}")
+    modCompileOnly("me.shedaniel.cloth:cloth-config-fabric:${property("cloth_config_version")}")
+
+    testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.10.2")
+}
+
+tasks.test {
+    useJUnitPlatform()
 }
 
 java {

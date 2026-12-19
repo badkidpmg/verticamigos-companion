@@ -8,4 +8,4 @@ pluginManagement {
     }
 }
 
-rootProject.name = "windcharge-reset-companion"
+rootProject.name = "verticamigos-companion"

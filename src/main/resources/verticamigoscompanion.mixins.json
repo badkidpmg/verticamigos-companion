@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "com.verticamigos.companion.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "WindChargeResetFabricMixin",
+    "SlideControllerMixin"
+  ],
+  "client": [
+    "SlideClientMixin",
+    "InGameHudMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

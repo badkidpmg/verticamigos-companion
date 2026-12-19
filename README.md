@@ -1,48 +1,69 @@
-# WindCharge Reset Velocity Fix
+# Verticamigos Companion
 
-A tiny Fabric companion mod for [WindCharge Reset](https://modrinth.com/mod/windcharge-reset) that makes the reset's upward velocity actually reach the player who triggered it.
+Fabric companion mod for the Verticamigos pack. It bundles small fixes and quality-of-life additions for mods used by the pack.
 
-## The problem
+Formerly named **WindCharge Reset Velocity Fix**. The mod id changed from `windchargeresetfix` to `verticamigoscompanion`; the WindCharge Reset fix is still included.
 
-WindCharge Reset 2.0 for Minecraft 1.21.1 applies its artificial velocity with `ServerPlayerEntity#addVelocity(...)`.
+## Features
 
-For a server player, that call only marks the entity as *velocity-dirty*. Vanilla's entity tracker sends dirty velocity updates to **other nearby players**, not to the tracked player's own client. The result is that the server consumes the wind charge and changes the player's velocity, but the owning client keeps falling as if nothing happened.
+### WindCharge Reset velocity sync
 
-That is why increasing `minUpwardVelocity` in the WindCharge Reset config alone may not produce a visible boost.
-
-## The fix
+WindCharge Reset applies its artificial velocity with `ServerPlayerEntity#addVelocity`, which only marks the entity as velocity-dirty. The entity tracker sends dirty velocity only for tracked players, so the player who triggered the reset often does not receive the upward velocity on the client.
 
 This mod mixes into `WindChargeResetFabric#applyArtificialVelocity` and sets `Entity#velocityModified = true` after the velocity is applied. Vanilla then sends the velocity update to the owning player's connection as well, so the reset is applied on the client immediately.
 
-It does not modify or replace the WindCharge Reset jar, and it has no config of its own.
+Keep using `config/windchargereset.json` to tune the reset. Default values work fine; the only WindCharge Reset change this mod makes is fixing the client sync.
+
+### Slide stamina HUD
+
+Slide 1.0.5 tracks a hidden fatigue value from 0 to 100. This companion shows it as stamina (`100 - fatigue`) using a compact 10-segment bar centered above the vanilla status bars:
+
+- Normal fill is mint green; stamina below 20 turns red.
+- A normal slide drains 2 segments; a boosted slide drains 4.
+- When fatigue is 0 and horizontal speed is at least 3.0, the next slide will be boosted. The bar turns gold and shows a pulsing marker only when that boost will actually trigger.
+- The HUD reuses Slide's existing debug-state payload. Companion adds no new network protocol and only forces Slide's debug sync so the HUD gets exact values each tick.
+
+## Configuration
+
+Configure through **Mod Menu** with Cloth Config. The config file is `config/verticamigos-companion.json`:
+
+```json
+{
+  "slide": {
+    "hudMode": "contextual"
+  }
+}
+```
+
+`slide.hudMode` options:
+
+- `contextual` (default): visible while sliding, while stamina is below 100, or for 2 seconds after the last slide even when a boosted slide is ready. Holds for 0.75s, then fades over 0.5s.
+- `always_visible`: always shows the bar. Dimmed when full and idle, full opacity while relevant.
+- `hidden`: turns the Slide HUD off.
+
+The HUD is client-side only. Mod Menu and Cloth Config are optional client dependencies; the pack already includes both.
 
 ## Requirements
 
 - Minecraft 1.21.1
-- Fabric Loader 0.16.0 or newer
+- Fabric Loader 0.18.0 or newer
 - Java 21
-- [WindCharge Reset](https://modrinth.com/mod/windcharge-reset) 2.0 (Fabric)
+- [WindCharge Reset](https://modrinth.com/mod/windcharge-reset) (for the velocity sync fix)
+- [Slide!](https://modrinth.com/mod/slide) 1.0.5+1.21.1 (for the stamina HUD)
+- [Mod Menu](https://modrinth.com/mod/modmenu) and [Cloth Config](https://modrinth.com/mod/cloth-config) (for the config screen)
 
-## Installation
+## Versioning
 
-1. Install Fabric Loader for Minecraft 1.21.1.
-2. Put `windchargereset-velocity-fix-1.0.0.jar` and WindCharge Reset in the `mods/` folder.
-3. Install it on the server, or in the singleplayer instance. Clients do not need this mod, but having it installed is harmless.
+Releases use `2.MINOR.PATCH`: minor versions (`2.1.0`, `2.2.0`) add support for a new mod, while patch versions fix existing behavior.
 
-Keep using `config/windchargereset.json` to tune the reset. Default values work fine; the only change this mod makes is fixing the client sync.
-
-## Building from source
+## Build
 
 ```bash
 ./gradlew build
 ```
 
-The mod jar is written to `build/libs/`.
+The remapped mod jar is written to `build/libs/verticamigos-companion-2.0.0.jar`. Unit tests cover the stamina conversion, boost thresholds, segment fill, and contextual fade timing.
 
 ## Compatibility
 
-The mixin targets the private method `applyArtificialVelocity` in `com.windchargereset.fabric.WindChargeResetFabric`. It was written and tested against the 1.21.1 Fabric build of WindCharge Reset 2.0. If WindCharge Reset changes that method in a future version, the mixin may need an update.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+The WindCharge Reset mixin targets the private method `applyArtificialVelocity` in `com.windchargereset.fabric.WindChargeResetFabric` in the 1.21.1 Fabric build of WindCharge Reset 2.0. The Slide mixins target Slide 1.0.5+1.21.1. If either mod changes those internals in a future version, the corresponding mixin may need an update.

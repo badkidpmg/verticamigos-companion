@@ -1,26 +1,39 @@
 {
   "schemaVersion": 1,
-  "id": "windchargeresetfix",
+  "id": "verticamigoscompanion",
   "version": "${version}",
-  "name": "WindCharge Reset Velocity Fix",
-  "description": "Sends WindCharge Reset's artificial velocity to the owning player, so the reset actually pushes the player upward instead of only consuming the wind charge.",
+  "name": "Verticamigos Companion",
+  "description": "Small fixes and quality-of-life companions for Verticamigos pack mods: WindCharge Reset velocity sync and a visible, configurable Slide stamina HUD.",
   "authors": [
     "badkidpmg"
   ],
   "contact": {
-    "homepage": "https://github.com/badkidpmg/windcharge-reset-companion",
-    "sources": "https://github.com/badkidpmg/windcharge-reset-companion",
-    "issues": "https://github.com/badkidpmg/windcharge-reset-companion/issues"
+    "homepage": "https://github.com/badkidpmg/verticamigos-companion",
+    "sources": "https://github.com/badkidpmg/verticamigos-companion",
+    "issues": "https://github.com/badkidpmg/verticamigos-companion/issues"
   },
   "license": "MIT",
   "environment": "*",
+  "entrypoints": {
+    "client": [
+      "com.verticamigos.companion.client.VerticamigosCompanionClient"
+    ],
+    "modmenu": [
+      "com.verticamigos.companion.client.ModMenuIntegration"
+    ]
+  },
   "mixins": [
-    "windchargeresetfix.mixins.json"
+    "verticamigoscompanion.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.16.0",
+    "fabricloader": ">=0.18.0",
     "minecraft": "~1.21.1",
     "java": ">=21",
-    "windchargereset": "*"
+    "windchargereset": "*",
+    "slide": ">=1.0.5"
+  },
+  "suggests": {
+    "modmenu": "*",
+    "cloth-config": "*"
   }
 }

@@ -34,7 +34,7 @@ jobs:
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:
-          name: windchargereset-velocity-fix
+          name: verticamigos-companion
           path: build/libs/*.jar
           if-no-files-found: error
 
@@ -44,6 +44,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" \
-            --title "WindCharge Reset Velocity Fix $GITHUB_REF_NAME" \
+            --title "Verticamigos Companion $GITHUB_REF_NAME" \
             --generate-notes \
             $(find build/libs -maxdepth 1 -name '*.jar' ! -name '*-sources.jar')
