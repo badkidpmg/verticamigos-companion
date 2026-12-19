@@ -33,7 +33,8 @@
     "minecraft": "~1.21.1",
     "java": ">=21",
     "windchargereset": "*",
-    "slide": ">=1.0.5"
+    "slide": ">=1.0.5",
+    "crouch_cushion": "*"
   },
   "suggests": {
     "modmenu": "*",

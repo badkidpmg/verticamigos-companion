@@ -46,6 +46,7 @@ dependencies {
     modImplementation("net.fabricmc:fabric-loader:${property("loader_version")}")
 
     modCompileOnly("maven.modrinth:rJXt0lpH:${property("slide_version")}")
+    modCompileOnly("maven.modrinth:sS2OeY9R:${property("crouch_cushion_version")}")
     modCompileOnly("com.terraformersmc:modmenu:${property("modmenu_version")}")
     modCompileOnly("me.shedaniel.cloth:cloth-config-fabric:${property("cloth_config_version")}")
 

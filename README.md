@@ -61,6 +61,12 @@ The HUD is client-side only. Mod Menu and Cloth Config are optional client depen
 - [Slide!](https://modrinth.com/mod/slide) 1.0.5+1.21.1 (for the stamina HUD)
 - [Mod Menu](https://modrinth.com/mod/modmenu) and [Cloth Config](https://modrinth.com/mod/cloth-config) (for the config screen)
 
+### Crouch Cushion feedback
+
+- When Crouch Cushion actually reduces fall damage, companion plays a soft custom cushion thump with slight pitch variation.
+- The cushioned landing kicks up a small surface dust puff and a precise ring of small pale dust particles around your feet.
+- Sound and particles are triggered server-side, so nearby players hear and see them too.
+
 ## Versioning
 
 Releases use `2.MINOR.PATCH`: minor versions (`2.1.0`, `2.2.0`) add support for a new mod, while patch versions fix existing behavior.
@@ -71,8 +77,8 @@ Releases use `2.MINOR.PATCH`: minor versions (`2.1.0`, `2.2.0`) add support for 
 ./gradlew build
 ```
 
-The remapped mod jar is written to `build/libs/verticamigos-companion-2.1.0.jar`. Unit tests cover the HUD logic, sound scaling, and feedback states.
+The remapped mod jar is written to `build/libs/verticamigos-companion-2.2.0.jar`. Unit tests cover the HUD logic, sound scaling, feedback states, and Crouch Cushion reduction math.
 
 ## Compatibility
 
-The WindCharge Reset mixin targets the private method `applyArtificialVelocity` in `com.windchargereset.fabric.WindChargeResetFabric` in the 1.21.1 Fabric build of WindCharge Reset 2.0. The Slide mixins target Slide 1.0.5+1.21.1. If either mod changes those internals in a future version, the corresponding mixin may need an update.
+The WindCharge Reset mixin targets the private method `applyArtificialVelocity` in `com.windchargereset.fabric.WindChargeResetFabric` in the 1.21.1 Fabric build of WindCharge Reset 2.0. The Slide mixins target Slide 1.0.5+1.21.1. The Crouch Cushion feedback hook mirrors Crouch Cushion 1.0.0's `LivingEntity#damage` condition. If any mod changes those internals in a future version, its mixin may need an update.

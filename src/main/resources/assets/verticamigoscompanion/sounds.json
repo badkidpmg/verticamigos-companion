@@ -6,5 +6,11 @@
       "verticamigoscompanion:slide_boost_2",
       "verticamigoscompanion:slide_boost_3"
     ]
+  },
+  "crouch_cushion": {
+    "subtitle": "subtitles.verticamigoscompanion.crouch_cushion",
+    "sounds": [
+      "verticamigoscompanion:crouch_cushion"
+    ]
   }
 }

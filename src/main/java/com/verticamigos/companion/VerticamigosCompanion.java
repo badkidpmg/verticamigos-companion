@@ -12,6 +12,11 @@ public final class VerticamigosCompanion implements ModInitializer {
             Registries.SOUND_EVENT,
             SLIDE_BOOST_ID,
             SoundEvent.of(SLIDE_BOOST_ID));
+    public static final Identifier CROUCH_CUSHION_ID = Identifier.of("verticamigoscompanion", "crouch_cushion");
+    public static final SoundEvent CROUCH_CUSHION = Registry.register(
+            Registries.SOUND_EVENT,
+            CROUCH_CUSHION_ID,
+            SoundEvent.of(CROUCH_CUSHION_ID));
 
     @Override
     public void onInitialize() {
