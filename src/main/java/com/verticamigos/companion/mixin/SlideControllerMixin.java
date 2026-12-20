@@ -1,6 +1,7 @@
 package com.verticamigos.companion.mixin;
 
 import com.verticamigos.companion.VerticamigosCompanion;
+import com.verticamigos.companion.slide.SlideSprintTracker;
 import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.block.BlockState;
 import net.minecraft.particle.BlockStateParticleEffect;
@@ -27,8 +28,24 @@ public class SlideControllerMixin {
         state.debugHudRequested = true;
     }
 
+    @Inject(method = "applySlidePose", at = @At("HEAD"), remap = false)
+    private static void verticamigoscompanion$rememberSprintBeforeSlide(
+            IPlayerAccess player, SlideState state, CallbackInfo ci) {
+        SlideSprintTracker.markSlideStart(state, player.isSprinting());
+    }
+
+    @Inject(method = "stopSliding", at = @At("HEAD"), remap = false)
+    private static void verticamigoscompanion$clearSprintTracker(
+            IPlayerAccess player, SlideState state, CallbackInfo ci) {
+        SlideSprintTracker.clear(state);
+    }
+
     @Inject(method = "applySlideJumpBoost", at = @At("TAIL"), remap = false)
     private static void verticamigoscompanion$onSlideJumpBoost(IPlayerAccess player, SlideState state, CallbackInfo ci) {
+        if (SlideSprintTracker.consumeSprintBeforeSlide(state)) {
+            player.setSprinting(true);
+        }
+
         if (player instanceof MinecraftPlayerAccessMixin access) {
             ServerPlayerEntity serverPlayer = access.verticamigoscompanion$getPlayer();
             ServerWorld world = serverPlayer.getServerWorld();
