@@ -6,14 +6,19 @@
     "WindChargeResetFabricMixin",
     "SlideControllerMixin",
     "MinecraftPlayerAccessMixin",
-    "CrouchCushionFeedbackMixin"
+    "CrouchCushionFeedbackMixin",
+    "ClimbMovesMixin",
+    "ServerPlayerEntityTickMixin",
+    "LivingEntitySprintMixin"
   ],
   "client": [
     "SlideClientMixin",
     "InGameHudMixin",
     "SlideVisualStateMixin",
     "EntityStepSoundMixin",
-    "MinecraftClientMixin"
+    "MinecraftClientMixin",
+    "ClientLivingEntitySprintMixin",
+    "ClientPlayerTickMixin"
   ],
   "injectors": {
     "defaultRequire": 1

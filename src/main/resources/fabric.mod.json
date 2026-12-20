@@ -3,7 +3,7 @@
   "id": "verticamigoscompanion",
   "version": "${version}",
   "name": "Verticamigos Companion",
-  "description": "Small fixes and quality-of-life companions for Verticamigos pack mods: WindCharge Reset velocity sync, Slide stamina HUD and Slide sound effects.",
+  "description": "Small fixes and quality-of-life companions for Verticamigos pack mods: WindCharge Reset velocity sync, Slide stamina HUD and Slide sound effects, Crouch Cushion feedback, and Gouge wallkick sprint.",
   "authors": [
     "badkidpmg"
   ],
@@ -34,7 +34,9 @@
     "java": ">=21",
     "windchargereset": "*",
     "slide": ">=1.0.5",
-    "crouch_cushion": "*"
+    "crouch_cushion": "*",
+    "gouge": ">=1.8.5",
+    "fabric-api": "*"
   },
   "suggests": {
     "modmenu": "*",

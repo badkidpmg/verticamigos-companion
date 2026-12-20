@@ -1,6 +1,8 @@
 package com.verticamigos.companion;
 
+import com.verticamigos.companion.gouge.WallkickSprintPayload;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.sound.SoundEvent;
@@ -20,5 +22,6 @@ public final class VerticamigosCompanion implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        PayloadTypeRegistry.playS2C().register(WallkickSprintPayload.ID, WallkickSprintPayload.CODEC);
     }
 }

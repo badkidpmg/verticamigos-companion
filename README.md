@@ -23,7 +23,7 @@ Slide 1.0.5 tracks a hidden fatigue value from 0 to 100. This companion shows it
 - A normal slide drains 2 chunks; a boosted slide drains 4.
 - When fatigue is 0 and horizontal speed is at least 3.0, the next slide will be boosted. The bar turns gold with a moving shimmer, a pulsing star, and a glowing icon only when that boost will actually trigger.
 - Reaching full stamina gives a short recovery flash.
-- The HUD reuses Slide's existing debug-state payload. Companion adds no new network protocol and only forces Slide's debug sync so the HUD gets exact values each tick.
+- The HUD reuses Slide's existing debug-state payload. The HUD itself adds no network protocol and only forces Slide's debug sync so the HUD gets exact values each tick.
 
 ### Slide sounds
 
@@ -32,6 +32,11 @@ Slide 1.0.5 tracks a hidden fatigue value from 0 to 100. This companion shows it
 - Starting a boosted slide plays a custom springy bounce sound that nearby players with companion installed hear too.
 - A successful slidejump kicks up surface block dust and soft white cloud puffs for nearby players.
 - Slide jumps keep sprint active if you were sprinting when the slide started.
+
+### Gouge wallkick sprint
+
+- A successful Gouge wallkick makes you sprint for 2 seconds (40 ticks), even without holding the sprint key.
+- Starting a slide clears the temporary sprint window so Slide controls sprint state while sliding.
 
 ## Configuration
 
@@ -60,6 +65,9 @@ The HUD is client-side only. Mod Menu and Cloth Config are optional client depen
 - Java 21
 - [WindCharge Reset](https://modrinth.com/mod/windcharge-reset) (for the velocity sync fix)
 - [Slide!](https://modrinth.com/mod/slide) 1.0.5+1.21.1 (for the stamina HUD)
+- [Crouch Cushion](https://modrinth.com/mod/crouch-cushion) (for landing feedback)
+- [Gouge](https://modrinth.com/mod/gouge) 1.8.5 (for wallkick sprint)
+- [Fabric API](https://modrinth.com/mod/fabric-api) (for wallkick sprint sync)
 - [Mod Menu](https://modrinth.com/mod/modmenu) and [Cloth Config](https://modrinth.com/mod/cloth-config) (for the config screen)
 
 ### Crouch Cushion feedback
@@ -78,8 +86,8 @@ Releases use `2.MINOR.PATCH`: minor versions (`2.1.0`, `2.2.0`) add support for 
 ./gradlew build
 ```
 
-The remapped mod jar is written to `build/libs/verticamigos-companion-2.2.1.jar`. Unit tests cover the HUD logic, sound scaling, feedback states, and Crouch Cushion reduction math.
+The remapped mod jar is written to `build/libs/verticamigos-companion-2.3.0.jar`. Unit tests cover the HUD logic, sound scaling, feedback states, and Crouch Cushion reduction math.
 
 ## Compatibility
 
-The WindCharge Reset mixin targets the private method `applyArtificialVelocity` in `com.windchargereset.fabric.WindChargeResetFabric` in the 1.21.1 Fabric build of WindCharge Reset 2.0. The Slide mixins target Slide 1.0.5+1.21.1. The Crouch Cushion feedback hook mirrors Crouch Cushion 1.0.0's `LivingEntity#damage` condition. If any mod changes those internals in a future version, its mixin may need an update.
+The WindCharge Reset mixin targets the private method `applyArtificialVelocity` in `com.windchargereset.fabric.WindChargeResetFabric` in the 1.21.1 Fabric build of WindCharge Reset 2.0. The Slide mixins target Slide 1.0.5+1.21.1. The Crouch Cushion feedback hook mirrors Crouch Cushion 1.0.0's `LivingEntity#damage` condition. The Gouge sprint hook targets `wallKick` in Gouge 1.8.5's `net.gouge.physics.ClimbMoves`. If any mod changes those internals in a future version, its mixin may need an update.
