@@ -12,7 +12,8 @@
     "LivingEntitySprintMixin",
     "AirPufferSpawnMixin",
     "ServerPlayerDeathMixin",
-    "MinoTableDefaultRulesMixin"
+    "MinoTableDefaultRulesMixin",
+    "GliderUtilMixin"
   ],
   "client": [
     "SlideClientMixin",
@@ -22,7 +23,8 @@
     "MinecraftClientMixin",
     "SoundSystemMixin",
     "ClientLivingEntitySprintMixin",
-    "ClientPlayerTickMixin"
+    "ClientPlayerTickMixin",
+    "CameraMixin"
   ],
   "injectors": {
     "defaultRequire": 1
