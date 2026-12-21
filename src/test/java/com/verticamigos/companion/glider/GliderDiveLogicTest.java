@@ -28,6 +28,15 @@ class GliderDiveLogicTest {
     }
 
     @Test
+    void diveRampWaitsUntilDeploymentGraceIsComplete() {
+        org.junit.jupiter.api.Assertions.assertFalse(GliderDiveLogic.isGraceComplete(0));
+        org.junit.jupiter.api.Assertions.assertFalse(
+                GliderDiveLogic.isGraceComplete(GliderDiveLogic.DEPLOY_GRACE_TICKS));
+        org.junit.jupiter.api.Assertions.assertTrue(
+                GliderDiveLogic.isGraceComplete(GliderDiveLogic.DEPLOY_GRACE_TICKS + 1));
+    }
+
+    @Test
     void leveledGlideIsUnchanged() {
         Vec3d start = new Vec3d(0.1, -0.05, 0.2);
         double dive = GliderDiveLogic.diveFactor(10.0f);

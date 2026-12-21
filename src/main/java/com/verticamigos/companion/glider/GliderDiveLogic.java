@@ -36,13 +36,15 @@ public final class GliderDiveLogic {
             state.diveProgress = 0.0f;
             return;
         }
-        state.glideTicks = Math.min(DEPLOY_GRACE_TICKS, state.glideTicks + 1);
+        state.glideTicks = Math.min(DEPLOY_GRACE_TICKS + 1, state.glideTicks + 1);
+        if (!isGraceComplete(state.glideTicks)) {
+            state.diveProgress = 0.0f;
+            return;
+        }
 
         Vec3d velocity = player.getVelocity();
         float target = 0.0f;
-        if (state.glideTicks >= DEPLOY_GRACE_TICKS
-                && GliderDiveState.isSprintHeld(player.getUuid())
-                && velocity.y <= 0.0) {
+        if (GliderDiveState.isSprintHeld(player.getUuid()) && velocity.y <= 0.0) {
             target = (float) diveFactor(player.getPitch());
         }
         state.diveProgress = approachDive(state.diveProgress, target);
@@ -57,7 +59,11 @@ public final class GliderDiveLogic {
 
     public static boolean isDeploymentSettled(PlayerEntity player) {
         DiveState state = existingState(player);
-        return state != null && state.glideTicks >= DEPLOY_GRACE_TICKS;
+        return state != null && isGraceComplete(state.glideTicks);
+    }
+
+    public static boolean isGraceComplete(int glideTicks) {
+        return glideTicks > DEPLOY_GRACE_TICKS;
     }
 
     public static float approachDive(float current, float target) {
