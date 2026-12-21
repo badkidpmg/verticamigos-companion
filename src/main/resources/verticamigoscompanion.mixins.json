@@ -11,7 +11,8 @@
     "ServerPlayerEntityTickMixin",
     "LivingEntitySprintMixin",
     "AirPufferSpawnMixin",
-    "ServerPlayerDeathMixin"
+    "ServerPlayerDeathMixin",
+    "MinoTableDefaultRulesMixin"
   ],
   "client": [
     "SlideClientMixin",

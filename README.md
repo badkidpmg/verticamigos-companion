@@ -47,6 +47,11 @@ Slide 1.0.5 tracks a hidden fatigue value from 0 to 100. This companion shows it
 
 - Dying automatically adds a red `Death` pin at the death location in MapStitch, without consuming an atlas pin.
 
+### Mino++ default table rules
+
+- Newly placed Mino++ tables use Mino++'s default rules with Wild +4 Free Use enabled.
+- Existing tables keep their saved rules; the other six rule toggles keep Mino++'s defaults.
+
 ## Configuration
 
 Configure through **Mod Menu** with Cloth Config. The config file is `config/verticamigos-companion.json`:
@@ -77,6 +82,7 @@ The HUD is client-side only. Mod Menu and Cloth Config are optional client depen
 - [Crouch Cushion](https://modrinth.com/mod/crouch-cushion) (for landing feedback)
 - [Gouge](https://modrinth.com/mod/gouge) 1.8.5 (for wallkick sprint)
 - [MapStitch](https://modrinth.com/mod/mapstitch) 1.3.2+1.21.1 (for death pins)
+- [Mino++](https://modrinth.com/mod/minopp) 1.5.0+1.21.1 (for default table rules)
 - [Fabric API](https://modrinth.com/mod/fabric-api) (for wallkick sprint sync)
 - [Mod Menu](https://modrinth.com/mod/modmenu) and [Cloth Config](https://modrinth.com/mod/cloth-config) (for the config screen)
 
@@ -96,8 +102,8 @@ Releases use `2.MINOR.PATCH`: minor versions (`2.1.0`, `2.2.0`) add support for 
 ./gradlew build
 ```
 
-The remapped mod jar is written to `build/libs/verticamigos-companion-2.4.0-test.jar`. Unit tests cover the HUD logic, sound scaling, Air Puffers volume and spawn weight scaling, feedback states, and Crouch Cushion reduction math.
+The remapped mod jar is written to `build/libs/verticamigos-companion-2.4.0-test.jar`. Unit tests cover the HUD logic, sound scaling, Air Puffers volume and spawn weight scaling, feedback states, Crouch Cushion reduction math, and Mino++ default rules.
 
 ## Compatibility
 
-The WindCharge Reset mixin targets the private method `applyArtificialVelocity` in `com.windchargereset.fabric.WindChargeResetFabric` in the 1.21.1 Fabric build of WindCharge Reset 2.0. The Slide mixins target Slide 1.0.5+1.21.1. The Crouch Cushion feedback hook mirrors Crouch Cushion 1.0.0's `LivingEntity#damage` condition. The Gouge sprint hook targets `wallKick` in Gouge 1.8.5's `net.gouge.physics.ClimbMoves`. The Air Puffers volume hook redirects `SoundInstance#getVolume` inside vanilla `SoundSystem` for sound IDs in the `air_puffers` namespace. If any mod changes those internals in a future version, its mixin may need an update.
+The WindCharge Reset mixin targets the private method `applyArtificialVelocity` in `com.windchargereset.fabric.WindChargeResetFabric` in the 1.21.1 Fabric build of WindCharge Reset 2.0. The Slide mixins target Slide 1.0.5+1.21.1. The Crouch Cushion feedback hook mirrors Crouch Cushion 1.0.0's `LivingEntity#damage` condition. The Gouge sprint hook targets `wallKick` in Gouge 1.8.5's `net.gouge.physics.ClimbMoves`. The Air Puffers volume hook redirects `SoundInstance#getVolume` inside vanilla `SoundSystem` for sound IDs in the `air_puffers` namespace. The Mino++ hook sets table rules after `BlockEntityMinoTable` construction in MinOpp 1.5.0+1.21.1. If any mod changes those internals in a future version, its mixin may need an update.

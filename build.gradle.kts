@@ -48,11 +48,13 @@ dependencies {
     modCompileOnly("maven.modrinth:rJXt0lpH:${property("slide_version")}")
     modCompileOnly("maven.modrinth:sS2OeY9R:${property("crouch_cushion_version")}")
     modCompileOnly("maven.modrinth:7ZwT9z3D:${property("gouge_version")}")
+    modCompileOnly("maven.modrinth:4QitwNm0:${property("minopp_version")}")
     modCompileOnly("net.fabricmc.fabric-api:fabric-api:${property("fabric_api_version")}")
     modCompileOnly("com.terraformersmc:modmenu:${property("modmenu_version")}")
     modCompileOnly("me.shedaniel.cloth:cloth-config-fabric:${property("cloth_config_version")}")
 
     testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
+    testImplementation("maven.modrinth:4QitwNm0:${property("minopp_version")}")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.10.2")
 }
 
