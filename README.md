@@ -46,6 +46,7 @@ Slide 1.0.5 tracks a hidden fatigue value from 0 to 100. This companion shows it
 ### Glider dive
 
 - While gliding, holding the sprint key and looking down more than 15° turns descent into forward speed.
+- Diving waits 0.6 seconds after deployment for the opening animation, then ramps up and releases gradually over about a second.
 - Extra speed fades back to normal glide speed after leveling out or releasing sprint; updrafts and elytra/creative flight are unaffected.
 - The player pose tilts and tucks arms/legs with vertical descent speed so the body matches the dive.
 - In first person, the camera pitches down with the dive so the body stays aligned with the view.

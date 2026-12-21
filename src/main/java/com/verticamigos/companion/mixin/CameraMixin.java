@@ -1,6 +1,7 @@
 package com.verticamigos.companion.mixin;
 
 import com.verticamigos.companion.client.FirstPersonOffsetCompat;
+import com.verticamigos.companion.client.GliderDiveVisual;
 import com.verticamigos.companion.glider.GliderDivePose;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.render.Camera;
@@ -32,7 +33,7 @@ public abstract class CameraMixin {
         if (!GliderUtil.isGlidingWithActiveGlider(player) || GliderUtil.isFlyingBlocked(player)) {
             return;
         }
-        float tuck = GliderDivePose.tuckAmount(player.lerpVelocity(tickDelta).y);
+        float tuck = GliderDiveVisual.tuck(player, tickDelta);
         if (tuck <= 0.0f) {
             return;
         }

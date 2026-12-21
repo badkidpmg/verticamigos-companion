@@ -1,6 +1,5 @@
 package com.verticamigos.companion.client;
 
-import com.verticamigos.companion.glider.GliderDivePose;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.particle.ParticleTypes;
@@ -19,7 +18,7 @@ public final class GliderDiveParticles {
         if (!GliderUtil.isGlidingWithActiveGlider(player) || GliderUtil.isFlyingBlocked(player)) {
             return;
         }
-        float tuck = GliderDivePose.tuckAmount(player.getVelocity().y);
+        float tuck = GliderDiveVisual.tuck(player, 1.0f);
         if (tuck <= 0.0f) {
             return;
         }

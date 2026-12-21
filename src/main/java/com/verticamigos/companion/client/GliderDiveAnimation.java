@@ -31,7 +31,7 @@ public final class GliderDiveAnimation implements IAnimation {
         if (type != TransformType.ROTATION) {
             return value0;
         }
-        float tuck = GliderDivePose.tuckAmount(player.lerpVelocity(tickDelta).y);
+        float tuck = GliderDiveVisual.tuck(player, tickDelta);
         if (tuck <= 0.0f) {
             return value0;
         }

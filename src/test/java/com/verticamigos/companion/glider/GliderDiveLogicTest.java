@@ -33,4 +33,22 @@ class GliderDiveLogicTest {
         double dive = GliderDiveLogic.diveFactor(10.0f);
         assertEquals(start, GliderDiveLogic.applyToVelocity(start, 0.0, 1.0, dive));
     }
+
+    @Test
+    void diveProgressRampsGraduallyBothWays() {
+        float progress = 0.0f;
+        for (int i = 0; i < 10; i++) {
+            progress = GliderDiveLogic.approachDive(progress, 1.0f);
+        }
+        assertEquals(0.5f, progress, 1e-5f);
+        for (int i = 0; i < 10; i++) {
+            progress = GliderDiveLogic.approachDive(progress, 1.0f);
+        }
+        assertEquals(1.0f, progress, 1e-5f);
+
+        progress = GliderDiveLogic.approachDive(progress, 0.0f);
+        assertEquals(0.95f, progress, 1e-5f);
+        progress = GliderDiveLogic.approachDive(0.02f, 0.0f);
+        assertEquals(0.0f, progress, 1e-5f);
+    }
 }

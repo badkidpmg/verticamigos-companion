@@ -1,5 +1,8 @@
 package com.verticamigos.companion.glider;
 
+import java.util.Collections;
+import java.util.Map;
+import java.util.WeakHashMap;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.math.Vec3d;
@@ -13,6 +16,10 @@ public final class GliderDiveLogic {
     public static final double MAX_EXTRA_DESCENT = 0.30;
     public static final double MAX_FORWARD_ACCEL = 0.06;
     public static final double MAX_FORWARD_SPEED = 0.65;
+    public static final int DEPLOY_GRACE_TICKS = 12;
+    public static final float DIVE_RAMP_PER_TICK = 0.05f;
+    private static final Map<PlayerEntity, DiveState> STATES =
+            Collections.synchronizedMap(new WeakHashMap<>());
 
     private GliderDiveLogic() {
     }
@@ -21,23 +28,63 @@ public final class GliderDiveLogic {
         if (!(entity instanceof PlayerEntity player)) {
             return;
         }
+        DiveState state = state(player);
         if (!GliderUtil.isGlidingWithActiveGlider(player)
                 || GliderUtil.isFlyingBlocked(player)
-                || player.getAbilities().flying
-                || !GliderDiveState.isSprintHeld(player.getUuid())) {
+                || player.getAbilities().flying) {
+            state.glideTicks = 0;
+            state.diveProgress = 0.0f;
             return;
         }
+        state.glideTicks = Math.min(DEPLOY_GRACE_TICKS, state.glideTicks + 1);
+
         Vec3d velocity = player.getVelocity();
-        if (velocity.y > 0.0) {
+        float target = 0.0f;
+        if (state.glideTicks >= DEPLOY_GRACE_TICKS
+                && GliderDiveState.isSprintHeld(player.getUuid())
+                && velocity.y <= 0.0) {
+            target = (float) diveFactor(player.getPitch());
+        }
+        state.diveProgress = approachDive(state.diveProgress, target);
+        if (state.diveProgress <= 0.0f || velocity.y > 0.0) {
             return;
         }
-        double dive = diveFactor(player.getPitch());
-        if (dive <= 0.0) {
-            return;
-        }
+
         double yaw = Math.toRadians(player.getYaw());
-        Vec3d next = applyToVelocity(velocity, -Math.sin(yaw), Math.cos(yaw), dive);
+        Vec3d next = applyToVelocity(velocity, -Math.sin(yaw), Math.cos(yaw), state.diveProgress);
         player.setVelocity(next.x, next.y, next.z);
+    }
+
+    public static boolean isDeploymentSettled(PlayerEntity player) {
+        DiveState state = existingState(player);
+        return state != null && state.glideTicks >= DEPLOY_GRACE_TICKS;
+    }
+
+    public static float approachDive(float current, float target) {
+        float delta = Math.max(-DIVE_RAMP_PER_TICK, Math.min(DIVE_RAMP_PER_TICK, target - current));
+        return Math.max(0.0f, Math.min(1.0f, current + delta));
+    }
+
+    private static DiveState state(PlayerEntity player) {
+        synchronized (STATES) {
+            DiveState state = STATES.get(player);
+            if (state == null) {
+                state = new DiveState();
+                STATES.put(player, state);
+            }
+            return state;
+        }
+    }
+
+    private static DiveState existingState(PlayerEntity player) {
+        synchronized (STATES) {
+            return STATES.get(player);
+        }
+    }
+
+    private static final class DiveState {
+        private int glideTicks;
+        private float diveProgress;
     }
 
     public static double diveFactor(float pitch) {
