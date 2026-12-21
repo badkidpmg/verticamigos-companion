@@ -1,6 +1,7 @@
 package com.verticamigos.companion.mixin;
 
 import com.verticamigos.companion.client.GliderDiveClientInput;
+import com.verticamigos.companion.client.GliderDiveParticles;
 import com.verticamigos.companion.client.TemporarySprintClientState;
 import net.minecraft.client.network.ClientPlayerEntity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -15,5 +16,6 @@ public abstract class ClientPlayerTickMixin {
         ClientPlayerEntity player = (ClientPlayerEntity) (Object) this;
         TemporarySprintClientState.tick(player);
         GliderDiveClientInput.tick(player);
+        GliderDiveParticles.tick(player);
     }
 }

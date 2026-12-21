@@ -43,6 +43,7 @@ Slide 1.0.5 tracks a hidden fatigue value from 0 to 100. This companion shows it
 - While gliding, holding the sprint key and looking down more than 15° turns descent into forward speed.
 - Extra speed fades back to normal glide speed after leveling out or releasing sprint; updrafts and elytra/creative flight are unaffected.
 - The player pose tilts and tucks arms/legs with vertical descent speed so the body matches the dive.
+- Small cloud trail particles stream from both glider wing sides during the dive.
 
 ### MapStitch death pin
 
