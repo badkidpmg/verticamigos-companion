@@ -38,12 +38,6 @@ public final class WallkickSprintManager {
         }
     }
 
-    public static void clear(ServerPlayerEntity player) {
-        if (REMAINING.remove(player) != null) {
-            send(player, 0);
-        }
-    }
-
     private static void send(ServerPlayerEntity player, int ticks) {
         if (ServerPlayNetworking.canSend(player, WallkickSprintPayload.ID)) {
             ServerPlayNetworking.send(player, new WallkickSprintPayload(ticks));

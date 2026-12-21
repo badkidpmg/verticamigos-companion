@@ -36,7 +36,7 @@ Slide 1.0.5 tracks a hidden fatigue value from 0 to 100. This companion shows it
 ### Gouge wallkick sprint
 
 - A successful Gouge wallkick makes you sprint for 2 seconds (40 ticks), even without holding the sprint key.
-- Starting a slide clears the temporary sprint window so Slide controls sprint state while sliding.
+- Starting a slide during the temporary sprint window does not cancel the sprint.
 
 ## Configuration
 
@@ -86,7 +86,7 @@ Releases use `2.MINOR.PATCH`: minor versions (`2.1.0`, `2.2.0`) add support for 
 ./gradlew build
 ```
 
-The remapped mod jar is written to `build/libs/verticamigos-companion-2.3.0.jar`. Unit tests cover the HUD logic, sound scaling, feedback states, and Crouch Cushion reduction math.
+The remapped mod jar is written to `build/libs/verticamigos-companion-2.3.1.jar`. Unit tests cover the HUD logic, sound scaling, feedback states, and Crouch Cushion reduction math.
 
 ## Compatibility
 

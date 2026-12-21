@@ -1,7 +1,6 @@
 package com.verticamigos.companion.mixin;
 
 import com.verticamigos.companion.client.SlideHudState;
-import com.verticamigos.companion.client.WallkickSprintClientState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -17,9 +16,6 @@ import slide.network.SlidePackets;
 public class SlideClientMixin {
     @Inject(method = "lambda$onInitializeClient$0", at = @At("HEAD"), remap = false)
     private static void verticamigoscompanion$captureDebugState(SlidePackets.DebugStatePayload payload, CallbackInfo ci) {
-        if (payload.active()) {
-            WallkickSprintClientState.set(0);
-        }
         SlideHudState.update(payload.fatigue(), payload.horizontalSpeed(), payload.active());
     }
 }

@@ -1,7 +1,6 @@
 package com.verticamigos.companion.mixin;
 
 import com.verticamigos.companion.VerticamigosCompanion;
-import com.verticamigos.companion.gouge.WallkickSprintManager;
 import com.verticamigos.companion.slide.SlideSprintTracker;
 import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.block.BlockState;
@@ -32,9 +31,6 @@ public class SlideControllerMixin {
     @Inject(method = "applySlidePose", at = @At("HEAD"), remap = false)
     private static void verticamigoscompanion$rememberSprintBeforeSlide(
             IPlayerAccess player, SlideState state, CallbackInfo ci) {
-        if (player instanceof MinecraftPlayerAccessMixin access) {
-            WallkickSprintManager.clear(access.verticamigoscompanion$getPlayer());
-        }
         SlideSprintTracker.markSlideStart(state, player.isSprinting());
     }
 
