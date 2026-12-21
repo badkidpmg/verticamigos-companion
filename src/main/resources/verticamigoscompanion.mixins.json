@@ -10,7 +10,8 @@
     "ClimbMovesMixin",
     "ServerPlayerEntityTickMixin",
     "LivingEntitySprintMixin",
-    "ServerPlayerDeathMixin"
+    "ServerPlayerDeathMixin",
+    "GliderUtilMixin"
   ],
   "client": [
     "SlideClientMixin",

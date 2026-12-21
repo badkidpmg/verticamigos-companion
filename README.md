@@ -38,6 +38,11 @@ Slide 1.0.5 tracks a hidden fatigue value from 0 to 100. This companion shows it
 - A successful Gouge wallkick makes you sprint for 2 seconds (40 ticks), even without holding the sprint key.
 - Starting a slide during the temporary sprint window does not cancel the sprint, and slide jumps restore the temporary sprint for 1 second (20 ticks).
 
+### Glider dive
+
+- While gliding, holding the sprint key and looking down more than 15° turns descent into forward speed.
+- Extra speed fades back to normal glide speed after leveling out or releasing sprint; updrafts and elytra/creative flight are unaffected.
+
 ### MapStitch death pin
 
 - Dying automatically adds a red `Death` pin at the death location in MapStitch, without consuming an atlas pin.
@@ -71,6 +76,7 @@ The HUD is client-side only. Mod Menu and Cloth Config are optional client depen
 - [Slide!](https://modrinth.com/mod/slide) 1.0.5+1.21.1 (for the stamina HUD)
 - [Crouch Cushion](https://modrinth.com/mod/crouch-cushion) (for landing feedback)
 - [Gouge](https://modrinth.com/mod/gouge) 1.8.5 (for wallkick sprint)
+- [Gliders](https://modrinth.com/mod/gliders) 1.1.8 (for glider diving)
 - [MapStitch](https://modrinth.com/mod/mapstitch) 1.3.2+1.21.1 (for death pins)
 - [Fabric API](https://modrinth.com/mod/fabric-api) (for wallkick sprint sync)
 - [Mod Menu](https://modrinth.com/mod/modmenu) and [Cloth Config](https://modrinth.com/mod/cloth-config) (for the config screen)
