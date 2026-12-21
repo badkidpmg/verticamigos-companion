@@ -47,10 +47,11 @@ Slide 1.0.5 tracks a hidden fatigue value from 0 to 100. This companion shows it
 
 - Dying automatically adds a red `Death` pin at the death location in MapStitch, without consuming an atlas pin.
 
-### Mino++ default table rules
+### Mino++ default table rules and rendering
 
 - Newly placed Mino++ tables use Mino++'s default rules with Wild +4 Free Use enabled.
 - Existing tables keep their saved rules; the other six rule toggles keep Mino++'s defaults.
+- Adds `minopp:mino_table` to MoreCulling's `#moreculling:dont_cull` block tag, so faces beneath the table are not culled into an x-ray hole.
 
 ## Configuration
 
@@ -106,4 +107,4 @@ The remapped mod jar is written to `build/libs/verticamigos-companion-2.4.0-test
 
 ## Compatibility
 
-The WindCharge Reset mixin targets the private method `applyArtificialVelocity` in `com.windchargereset.fabric.WindChargeResetFabric` in the 1.21.1 Fabric build of WindCharge Reset 2.0. The Slide mixins target Slide 1.0.5+1.21.1. The Crouch Cushion feedback hook mirrors Crouch Cushion 1.0.0's `LivingEntity#damage` condition. The Gouge sprint hook targets `wallKick` in Gouge 1.8.5's `net.gouge.physics.ClimbMoves`. The Air Puffers volume hook redirects `SoundInstance#getVolume` inside vanilla `SoundSystem` for sound IDs in the `air_puffers` namespace. The Mino++ hook sets table rules after `BlockEntityMinoTable` construction in MinOpp 1.5.0+1.21.1. If any mod changes those internals in a future version, its mixin may need an update.
+The WindCharge Reset mixin targets the private method `applyArtificialVelocity` in `com.windchargereset.fabric.WindChargeResetFabric` in the 1.21.1 Fabric build of WindCharge Reset 2.0. The Slide mixins target Slide 1.0.5+1.21.1. The Crouch Cushion feedback hook mirrors Crouch Cushion 1.0.0's `LivingEntity#damage` condition. The Gouge sprint hook targets `wallKick` in Gouge 1.8.5's `net.gouge.physics.ClimbMoves`. The Air Puffers volume hook redirects `SoundInstance#getVolume` inside vanilla `SoundSystem` for sound IDs in the `air_puffers` namespace. The Mino++ hook sets table rules after `BlockEntityMinoTable` construction in MinOpp 1.5.0+1.21.1. The companion also adds `minopp:mino_table` to MoreCulling's `#moreculling:dont_cull` tag to stop faces beneath the table from being culled. If any mod changes those internals in a future version, its mixin or tag may need an update.
