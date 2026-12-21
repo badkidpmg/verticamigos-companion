@@ -19,9 +19,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Camera.class)
 public abstract class CameraMixin {
     @Shadow
-    protected abstract void setRotation(float yaw, float pitch);
-
-    @Shadow
     protected abstract void setPos(Vec3d pos);
 
     @Inject(method = "update", at = @At("TAIL"))
@@ -48,9 +45,5 @@ public abstract class CameraMixin {
         double localForward = relative.x * forward.x + relative.z * forward.z;
         GliderDivePose.CameraShift shift = GliderDivePose.cameraShift(localForward, relative.y, tuck);
         setPos(cameraPos.add(forward.x * shift.forward(), shift.vertical(), forward.z * shift.forward()));
-
-        float pitchOffset = (float) (GliderDivePose.MAX_BODY_PITCH_DEGREES * tuck);
-        float pitch = MathHelper.clamp(camera.getPitch() + pitchOffset, -90.0f, 90.0f);
-        setRotation(camera.getYaw(), pitch);
     }
 }

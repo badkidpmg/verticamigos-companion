@@ -49,7 +49,7 @@ Slide 1.0.5 tracks a hidden fatigue value from 0 to 100. This companion shows it
 - Diving waits 0.6 seconds after deployment for the opening animation, then ramps up and releases gradually over about 1.7 seconds.
 - Extra speed fades back to normal glide speed after leveling out or releasing sprint; updrafts and elytra/creative flight are unaffected.
 - The player pose tilts and tucks arms/legs with vertical descent speed so the body matches the dive.
-- In first person, the camera pitches down with the dive so the body stays aligned with the view.
+- In first person, the camera follows the animated head position without changing aim pitch.
 - Small cloud trail particles stream from both glider wing sides during the dive.
 
 ### MapStitch death pin
