@@ -33,6 +33,10 @@ Slide 1.0.5 tracks a hidden fatigue value from 0 to 100. This companion shows it
 - A successful slidejump kicks up surface block dust and soft white cloud puffs for nearby players.
 - Slide jumps keep sprint active if you were sprinting when the slide started, with a brief grace window so Slide's pose and collision cannot cancel it.
 
+### Air Puffers quieter sounds
+
+- Air Puffers custom sounds (idle, charge, hurt) play at 65% of their normal volume for players with companion installed.
+
 ### Gouge wallkick sprint
 
 - A successful Gouge wallkick makes you sprint for 2 seconds (40 ticks), even without holding the sprint key.
@@ -91,8 +95,8 @@ Releases use `2.MINOR.PATCH`: minor versions (`2.1.0`, `2.2.0`) add support for 
 ./gradlew build
 ```
 
-The remapped mod jar is written to `build/libs/verticamigos-companion-2.4.0-test.jar`. Unit tests cover the HUD logic, sound scaling, feedback states, and Crouch Cushion reduction math.
+The remapped mod jar is written to `build/libs/verticamigos-companion-2.4.0-test.jar`. Unit tests cover the HUD logic, sound scaling, Air Puffers volume scaling, feedback states, and Crouch Cushion reduction math.
 
 ## Compatibility
 
-The WindCharge Reset mixin targets the private method `applyArtificialVelocity` in `com.windchargereset.fabric.WindChargeResetFabric` in the 1.21.1 Fabric build of WindCharge Reset 2.0. The Slide mixins target Slide 1.0.5+1.21.1. The Crouch Cushion feedback hook mirrors Crouch Cushion 1.0.0's `LivingEntity#damage` condition. The Gouge sprint hook targets `wallKick` in Gouge 1.8.5's `net.gouge.physics.ClimbMoves`. If any mod changes those internals in a future version, its mixin may need an update.
+The WindCharge Reset mixin targets the private method `applyArtificialVelocity` in `com.windchargereset.fabric.WindChargeResetFabric` in the 1.21.1 Fabric build of WindCharge Reset 2.0. The Slide mixins target Slide 1.0.5+1.21.1. The Crouch Cushion feedback hook mirrors Crouch Cushion 1.0.0's `LivingEntity#damage` condition. The Gouge sprint hook targets `wallKick` in Gouge 1.8.5's `net.gouge.physics.ClimbMoves`. The Air Puffers volume hook redirects `SoundInstance#getVolume` inside vanilla `SoundSystem` for sound IDs in the `air_puffers` namespace. If any mod changes those internals in a future version, its mixin may need an update.
