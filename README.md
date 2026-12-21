@@ -46,7 +46,7 @@ Slide 1.0.5 tracks a hidden fatigue value from 0 to 100. This companion shows it
 ### Glider dive
 
 - While gliding, holding the sprint key and looking down more than 15° turns descent into forward speed.
-- Diving waits 0.6 seconds after deployment for the opening animation, then ramps up and releases gradually over about a second.
+- Diving waits 0.6 seconds after deployment for the opening animation, then ramps up and releases gradually over about 1.7 seconds.
 - Extra speed fades back to normal glide speed after leveling out or releasing sprint; updrafts and elytra/creative flight are unaffected.
 - The player pose tilts and tucks arms/legs with vertical descent speed so the body matches the dive.
 - In first person, the camera pitches down with the dive so the body stays aligned with the view.
@@ -112,7 +112,7 @@ Releases use `2.MINOR.PATCH`: minor versions (`2.1.0`, `2.2.0`) add support for 
 ./gradlew build
 ```
 
-The remapped mod jar is written to `build/libs/verticamigos-companion-2.4.0-test3.jar`. Unit tests cover the HUD logic, sound scaling, Air Puffers volume and spawn weight scaling, feedback states, Crouch Cushion reduction math, Glider dive logic, and Mino++ default rules.
+The remapped mod jar is written to `build/libs/verticamigos-companion-2.4.0-test4.jar`. Unit tests cover the HUD logic, sound scaling, Air Puffers volume and spawn weight scaling, feedback states, Crouch Cushion reduction math, Glider dive logic, and Mino++ default rules.
 
 ## Compatibility
 

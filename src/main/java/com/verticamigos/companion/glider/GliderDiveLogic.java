@@ -17,7 +17,7 @@ public final class GliderDiveLogic {
     public static final double MAX_FORWARD_ACCEL = 0.06;
     public static final double MAX_FORWARD_SPEED = 0.65;
     public static final int DEPLOY_GRACE_TICKS = 12;
-    public static final float DIVE_RAMP_PER_TICK = 0.05f;
+    public static final float DIVE_RAMP_PER_TICK = 0.03f;
     private static final Map<PlayerEntity, DiveState> STATES =
             Collections.synchronizedMap(new WeakHashMap<>());
 
