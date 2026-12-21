@@ -86,7 +86,7 @@ Releases use `2.MINOR.PATCH`: minor versions (`2.1.0`, `2.2.0`) add support for 
 ./gradlew build
 ```
 
-The remapped mod jar is written to `build/libs/verticamigos-companion-2.3.2.jar`. Unit tests cover the HUD logic, sound scaling, feedback states, and Crouch Cushion reduction math.
+The remapped mod jar is written to `build/libs/verticamigos-companion-2.3.3.jar`. Unit tests cover the HUD logic, sound scaling, feedback states, and Crouch Cushion reduction math.
 
 ## Compatibility
 

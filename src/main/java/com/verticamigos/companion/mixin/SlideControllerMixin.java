@@ -32,7 +32,9 @@ public class SlideControllerMixin {
     @Inject(method = "applySlidePose", at = @At("HEAD"), remap = false)
     private static void verticamigoscompanion$rememberSprintBeforeSlide(
             IPlayerAccess player, SlideState state, CallbackInfo ci) {
-        SlideSprintTracker.markSlideStart(state, player.isSprinting());
+        if (state.active && state.ticksSinceSlideStart == 0) {
+            SlideSprintTracker.markSlideStart(state, player.isSprinting());
+        }
     }
 
     @Inject(method = "stopSliding", at = @At("HEAD"), remap = false)
