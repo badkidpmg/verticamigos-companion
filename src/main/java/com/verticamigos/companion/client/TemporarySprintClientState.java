@@ -22,15 +22,19 @@ public final class TemporarySprintClientState {
     }
 
     public static void tick(ClientPlayerEntity player) {
+        boolean sprinting = player.isSprinting();
+        boolean hasSprintBoost = hasSprintBoost(player);
         if (remainingTicks > 0) {
             remainingTicks--;
-            if (!player.isSprinting() || !hasSprintBoost(player)) {
+            if (!sprinting || !hasSprintBoost) {
                 player.setSprinting(true);
+                sprinting = true;
+                hasSprintBoost = true;
             }
         }
 
-        if (player.isSprinting() != hasSprintBoost(player)) {
-            player.setSprinting(player.isSprinting());
+        if (sprinting != hasSprintBoost) {
+            player.setSprinting(sprinting);
         }
     }
 

@@ -8,8 +8,8 @@ import org.slf4j.LoggerFactory;
 
 /** Creates a MapStitch pin at the player's death location. */
 public final class DeathPinHandler {
-    public static final String PIN_NAME = "Death";
-    public static final int PIN_COLOR = 0xFF5555;
+    private static final String PIN_NAME = "Death";
+    private static final int PIN_COLOR = 0xFF5555;
     private static final int PIN_UNPAID = -1;
     private static final Logger LOGGER = LoggerFactory.getLogger("verticamigos-companion");
 

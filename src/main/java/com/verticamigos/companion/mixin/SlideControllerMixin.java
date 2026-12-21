@@ -45,16 +45,18 @@ public class SlideControllerMixin {
 
     @Inject(method = "applySlideJumpBoost", at = @At("TAIL"), remap = false)
     private static void verticamigoscompanion$onSlideJumpBoost(IPlayerAccess player, SlideState state, CallbackInfo ci) {
+        ServerPlayerEntity serverPlayer = player instanceof MinecraftPlayerAccessMixin access
+                ? access.verticamigoscompanion$getPlayer()
+                : null;
         if (SlideSprintTracker.consumeSprintBeforeSlide(state)) {
-            if (player instanceof MinecraftPlayerAccessMixin access) {
-                TemporarySprintManager.startSlideJump(access.verticamigoscompanion$getPlayer());
+            if (serverPlayer != null) {
+                TemporarySprintManager.startSlideJump(serverPlayer);
             } else {
                 player.setSprinting(true);
             }
         }
 
-        if (player instanceof MinecraftPlayerAccessMixin access) {
-            ServerPlayerEntity serverPlayer = access.verticamigoscompanion$getPlayer();
+        if (serverPlayer != null) {
             ServerWorld world = serverPlayer.getServerWorld();
             float pitch = 0.88f + ThreadLocalRandom.current().nextFloat() * 0.14f;
             world.playSound(

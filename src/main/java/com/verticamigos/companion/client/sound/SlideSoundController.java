@@ -54,9 +54,9 @@ public final class SlideSoundController {
             SlideLoopSound loop = entry.getValue();
             Entity entity = world.getEntityById(entityId);
             boolean keep = ACTIVE_SLIDE_IDS.contains(entityId)
-                    && SlideVisualState.shouldSuppressVanillaSwim(entityId)
                     && entity != null
                     && !entity.isRemoved()
+                    && SlideVisualState.shouldSuppressVanillaSwim(entityId)
                     && client.player.squaredDistanceTo(entity) <= MAX_SOUND_DISTANCE_SQUARED;
             if (!keep) {
                 loop.stop();
@@ -70,13 +70,10 @@ public final class SlideSoundController {
                 continue;
             }
             Entity entity = world.getEntityById(entityId);
-            if (entity == null || entity.isRemoved()) {
-                continue;
-            }
-            if (!SlideVisualState.shouldSuppressVanillaSwim(entityId)) {
-                continue;
-            }
-            if (client.player.squaredDistanceTo(entity) > MAX_SOUND_DISTANCE_SQUARED) {
+            if (entity == null
+                    || entity.isRemoved()
+                    || !SlideVisualState.shouldSuppressVanillaSwim(entityId)
+                    || client.player.squaredDistanceTo(entity) > MAX_SOUND_DISTANCE_SQUARED) {
                 continue;
             }
             SlideLoopSound loop = new SlideLoopSound(client, entity);
@@ -88,9 +85,7 @@ public final class SlideSoundController {
     private static void stopAll(MinecraftClient client) {
         for (SlideLoopSound loop : LOOPS.values()) {
             loop.stop();
-            if (client != null) {
-                client.getSoundManager().stop(loop);
-            }
+            client.getSoundManager().stop(loop);
         }
         LOOPS.clear();
     }
