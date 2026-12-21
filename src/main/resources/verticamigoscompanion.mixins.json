@@ -9,7 +9,8 @@
     "CrouchCushionFeedbackMixin",
     "ClimbMovesMixin",
     "ServerPlayerEntityTickMixin",
-    "LivingEntitySprintMixin"
+    "LivingEntitySprintMixin",
+    "ServerPlayerDeathMixin"
   ],
   "client": [
     "SlideClientMixin",

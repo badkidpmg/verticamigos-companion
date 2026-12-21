@@ -38,6 +38,10 @@ Slide 1.0.5 tracks a hidden fatigue value from 0 to 100. This companion shows it
 - A successful Gouge wallkick makes you sprint for 2 seconds (40 ticks), even without holding the sprint key.
 - Starting a slide during the temporary sprint window does not cancel the sprint, and slide jumps restore the temporary sprint for 1 second (20 ticks).
 
+### MapStitch death pin
+
+- Dying automatically adds a red `Death` pin at the death location in MapStitch, without consuming an atlas pin.
+
 ## Configuration
 
 Configure through **Mod Menu** with Cloth Config. The config file is `config/verticamigos-companion.json`:
@@ -67,6 +71,7 @@ The HUD is client-side only. Mod Menu and Cloth Config are optional client depen
 - [Slide!](https://modrinth.com/mod/slide) 1.0.5+1.21.1 (for the stamina HUD)
 - [Crouch Cushion](https://modrinth.com/mod/crouch-cushion) (for landing feedback)
 - [Gouge](https://modrinth.com/mod/gouge) 1.8.5 (for wallkick sprint)
+- [MapStitch](https://modrinth.com/mod/mapstitch) 1.3.2+1.21.1 (for death pins)
 - [Fabric API](https://modrinth.com/mod/fabric-api) (for wallkick sprint sync)
 - [Mod Menu](https://modrinth.com/mod/modmenu) and [Cloth Config](https://modrinth.com/mod/cloth-config) (for the config screen)
 
@@ -86,7 +91,7 @@ Releases use `2.MINOR.PATCH`: minor versions (`2.1.0`, `2.2.0`) add support for 
 ./gradlew build
 ```
 
-The remapped mod jar is written to `build/libs/verticamigos-companion-2.3.3.jar`. Unit tests cover the HUD logic, sound scaling, feedback states, and Crouch Cushion reduction math.
+The remapped mod jar is written to `build/libs/verticamigos-companion-2.4.0-test.jar`. Unit tests cover the HUD logic, sound scaling, feedback states, and Crouch Cushion reduction math.
 
 ## Compatibility
 
