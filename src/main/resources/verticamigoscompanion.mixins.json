@@ -11,7 +11,8 @@
     "ServerPlayerEntityTickMixin",
     "LivingEntitySprintMixin",
     "ServerPlayerDeathMixin",
-    "GliderUtilMixin"
+    "GliderUtilMixin",
+    "AirPufferSpawnMixin"
   ],
   "client": [
     "SlideClientMixin",

@@ -36,6 +36,7 @@ Slide 1.0.5 tracks a hidden fatigue value from 0 to 100. This companion shows it
 ### Air Puffers quieter sounds
 
 - Air Puffers custom sounds (idle, charge, hurt) play at 65% of their normal volume for players with companion installed.
+- Natural Air Puffers spawn weight is reduced to 10% of its original value (60 to 6) so they are much rarer.
 
 ### Gouge wallkick sprint
 
@@ -47,6 +48,7 @@ Slide 1.0.5 tracks a hidden fatigue value from 0 to 100. This companion shows it
 - While gliding, holding the sprint key and looking down more than 15° turns descent into forward speed.
 - Extra speed fades back to normal glide speed after leveling out or releasing sprint; updrafts and elytra/creative flight are unaffected.
 - The player pose tilts and tucks arms/legs with vertical descent speed so the body matches the dive.
+- In first person, the camera pitches down with the dive so the body stays aligned with the view.
 - Small cloud trail particles stream from both glider wing sides during the dive.
 
 ### MapStitch death pin
@@ -103,7 +105,7 @@ Releases use `2.MINOR.PATCH`: minor versions (`2.1.0`, `2.2.0`) add support for 
 ./gradlew build
 ```
 
-The remapped mod jar is written to `build/libs/verticamigos-companion-2.4.0-test.jar`. Unit tests cover the HUD logic, sound scaling, Air Puffers volume scaling, feedback states, and Crouch Cushion reduction math.
+The remapped mod jar is written to `build/libs/verticamigos-companion-2.4.0-test2.jar`. Unit tests cover the HUD logic, sound scaling, Air Puffers volume and spawn weight scaling, feedback states, and Crouch Cushion reduction math.
 
 ## Compatibility
 
