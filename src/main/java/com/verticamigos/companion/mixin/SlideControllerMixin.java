@@ -2,6 +2,7 @@ package com.verticamigos.companion.mixin;
 
 import com.verticamigos.companion.VerticamigosCompanion;
 import com.verticamigos.companion.slide.SlideSprintTracker;
+import com.verticamigos.companion.sprint.TemporarySprintManager;
 import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.block.BlockState;
 import net.minecraft.particle.BlockStateParticleEffect;
@@ -43,7 +44,11 @@ public class SlideControllerMixin {
     @Inject(method = "applySlideJumpBoost", at = @At("TAIL"), remap = false)
     private static void verticamigoscompanion$onSlideJumpBoost(IPlayerAccess player, SlideState state, CallbackInfo ci) {
         if (SlideSprintTracker.consumeSprintBeforeSlide(state)) {
-            player.setSprinting(true);
+            if (player instanceof MinecraftPlayerAccessMixin access) {
+                TemporarySprintManager.startSlideJump(access.verticamigoscompanion$getPlayer());
+            } else {
+                player.setSprinting(true);
+            }
         }
 
         if (player instanceof MinecraftPlayerAccessMixin access) {

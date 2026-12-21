@@ -1,6 +1,6 @@
 package com.verticamigos.companion.mixin;
 
-import com.verticamigos.companion.gouge.WallkickSprintManager;
+import com.verticamigos.companion.sprint.TemporarySprintManager;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.hit.BlockHitResult;
@@ -19,7 +19,7 @@ public class ClimbMovesMixin {
             int[] state,
             CallbackInfoReturnable<Boolean> cir) {
         if (cir.getReturnValueZ()) {
-            WallkickSprintManager.start(player);
+            TemporarySprintManager.startWallkick(player);
         }
     }
 }

@@ -5,12 +5,12 @@ import net.minecraft.entity.attribute.EntityAttributeInstance;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.util.Identifier;
 
-/** Client-side mirror of the temporary wallkick sprint window. */
-public final class WallkickSprintClientState {
+/** Client-side mirror of the temporary sprint window. */
+public final class TemporarySprintClientState {
     private static final Identifier SPRINTING_MODIFIER_ID = Identifier.ofVanilla("sprinting");
     private static int remainingTicks;
 
-    private WallkickSprintClientState() {
+    private TemporarySprintClientState() {
     }
 
     public static void set(int ticks) {
