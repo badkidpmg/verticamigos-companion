@@ -36,7 +36,7 @@ public final class GliderDiveAnimation implements IAnimation {
             return value0;
         }
         return switch (modelName) {
-            case "body" -> new Vec3f(value0.getX() + MAX_BODY_PITCH * tuck, value0.getY(), value0.getZ());
+            case "body" -> new Vec3f(value0.getX() - MAX_BODY_PITCH * tuck, value0.getY(), value0.getZ());
             case "right_arm" -> new Vec3f(
                     value0.getX() + MAX_ARM_BACK * tuck,
                     value0.getY(),

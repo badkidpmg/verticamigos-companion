@@ -19,6 +19,7 @@
     "SlideVisualStateMixin",
     "EntityStepSoundMixin",
     "MinecraftClientMixin",
+    "SoundSystemMixin",
     "ClientLivingEntitySprintMixin",
     "ClientPlayerTickMixin"
   ],
