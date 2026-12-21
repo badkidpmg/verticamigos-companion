@@ -18,4 +18,15 @@ class GliderDivePoseTest {
         assertEquals(1.0f, GliderDivePose.tuckAmount(-0.42));
         assertEquals(1.0f, GliderDivePose.tuckAmount(-0.6));
     }
+
+    @Test
+    void cameraFollowsAnimatedHeadForwardAndDown() {
+        GliderDivePose.CameraShift shift = GliderDivePose.cameraShift(0.0, 1.62, 1.0f);
+        assertEquals(0.754, shift.forward(), 0.001);
+        assertEquals(-0.392, shift.vertical(), 0.001);
+
+        GliderDivePose.CameraShift withFirstPersonOffset = GliderDivePose.cameraShift(0.34, 1.62, 1.0f);
+        assertEquals(0.609, withFirstPersonOffset.forward(), 0.001);
+        assertEquals(-0.671, withFirstPersonOffset.vertical(), 0.001);
+    }
 }
