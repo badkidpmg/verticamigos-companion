@@ -22,7 +22,8 @@
     "MinecraftClientMixin",
     "SoundSystemMixin",
     "ClientLivingEntitySprintMixin",
-    "ClientPlayerTickMixin"
+    "ClientPlayerTickMixin",
+    "CameraMixin"
   ],
   "injectors": {
     "defaultRequire": 1

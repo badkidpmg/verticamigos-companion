@@ -9,7 +9,7 @@ import net.venturecraft.gliders.util.GliderUtil;
 
 /** Tilts and tucks the player pose based on glider descent speed. */
 public final class GliderDiveAnimation implements IAnimation {
-    private static final float MAX_BODY_PITCH = (float) Math.toRadians(55.0);
+    private static final float MAX_BODY_PITCH = (float) Math.toRadians(GliderDivePose.MAX_BODY_PITCH_DEGREES);
     private static final float MAX_ARM_TUCK = (float) Math.toRadians(145.0);
     private static final float MAX_ARM_BACK = (float) Math.toRadians(17.0);
     private static final float MAX_LEG_TUCK = (float) Math.toRadians(31.0);
