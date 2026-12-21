@@ -3,7 +3,7 @@
   "id": "verticamigoscompanion",
   "version": "${version}",
   "name": "Verticamigos Companion",
-  "description": "Small fixes and quality-of-life companions for Verticamigos pack mods: WindCharge Reset velocity sync, Slide stamina HUD and Slide sound effects, Crouch Cushion feedback, Gouge wallkick sprint, MapStitch death pins, and quieter Air Puffers sounds.",
+  "description": "Small fixes and quality-of-life companions for Verticamigos pack mods: WindCharge Reset velocity sync, Slide stamina HUD and Slide sound effects, Crouch Cushion feedback, Gouge wallkick sprint, MapStitch death pins, quieter Air Puffers sounds, and rarer Air Puffers spawns.",
   "authors": [
     "badkidpmg"
   ],
