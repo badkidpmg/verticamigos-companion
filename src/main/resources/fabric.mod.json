@@ -3,7 +3,7 @@
   "id": "verticamigoscompanion",
   "version": "${version}",
   "name": "Verticamigos Companion",
-  "description": "Small fixes and quality-of-life companions for Verticamigos pack mods: WindCharge Reset velocity sync, Slide stamina HUD and Slide sound effects, Crouch Cushion feedback, Gouge wallkick sprint, MapStitch death pins, quieter and rarer Air Puffers, Mino++ default table rules, and Gliders diving.",
+  "description": "Small fixes and quality-of-life companions for Verticamigos pack mods: WindCharge Reset velocity sync, Slide stamina HUD and Slide sound effects, Crouch Cushion feedback, Gouge wallkick sprint, MapStitch death pins, quieter and rarer Air Puffers, Mino++ default table rules, Gliders diving, and Fish 'N' Ships sailboat velocity sync.",
   "authors": [
     "badkidpmg"
   ],
@@ -37,6 +37,7 @@
     "crouch_cushion": "*",
     "gouge": ">=1.8.5",
     "vc_gliders": ">=1.1.8",
+    "fish_n_ships": ">=1.1.2",
     "mapstitch": ">=1.3.2",
     "minopp": ">=1.5.0",
     "fabric-api": "*"

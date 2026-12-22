@@ -13,7 +13,8 @@
     "AirPufferSpawnMixin",
     "ServerPlayerDeathMixin",
     "MinoTableDefaultRulesMixin",
-    "GliderUtilMixin"
+    "GliderUtilMixin",
+    "FishNShipsSailboatMixin"
   ],
   "client": [
     "SlideClientMixin",
